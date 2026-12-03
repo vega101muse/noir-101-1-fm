@@ -1,0 +1,19 @@
+name: Rename noir-101-1-fm.html to index.html
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file to index.html
+        run: |
+          test -f noir-101-1-fm.html || { echo "noir-101-1-fm.html not found"; exit 1; }
+          git mv noir-101-1-fm.html index.html
+          git commit -m "Rename noir-101-1-fm.html to index.html"
+          git push
