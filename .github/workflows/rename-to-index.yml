@@ -15,5 +15,7 @@ jobs:
         run: |
           test -f noir-101-1-fm.html || { echo "noir-101-1-fm.html not found"; exit 1; }
           git mv noir-101-1-fm.html index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Rename noir-101-1-fm.html to index.html"
           git push
